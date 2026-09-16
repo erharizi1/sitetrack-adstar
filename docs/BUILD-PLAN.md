@@ -8,8 +8,8 @@ Claude Code → review the diffs → run locally → commit + push → ask Claud
 `docs/worklog.md` → open a PR into `develop` → merge → delete the branch. One feature at a time.
  
 Where we are now: Phase 0 and Phase 1 are done and merged. The designs decided so far are in
-`docs/design/final-designs/`. Phase 1.5 (accounts: rename, login, team invites) is built and in
-review; after it, Phase 2.
+`docs/design/final-designs/`. Phase 1.5 (accounts: rename, login, team invites) is built and
+merged. Phase 2 (the engineer dashboard) is designed and waiting for the go-ahead to build.
  
 ---
  
@@ -157,21 +157,91 @@ Designs: `docs/design/final-designs/login/` and `docs/design/final-designs/invit
  
 ## Phase 2 — Engineer dashboard
  
-Goal: the engineer sees where money is going against budget, across projects, and approves what
-the technician submitted.
- 
-6. **`feature/engineer-dashboard`** — the engineer's dashboard, reading from the DB: budget vs actual, today's cost,
-   list of daily logs with status. Desktop layout.
-   > "Build (engineer)/dashboard/page.tsx: read the project's daily logs, show budget vs actual, today's
-   > cost, and a list of logs with status. Desktop layout."
-7. **`feature/engineer-approve`** — the engineer approves/rejects a submitted log (status → approved/rejected,
-   optional manager note, stamp `approvedAt`).
-   > "Add approve and reject server actions on a DailyLog (set status, managerNotes, approvedAt) and
-   > buttons on the dashboard."
-8. **`feature/budget-alerts`** — flag overruns: mark days/logs crossing a threshold of the daily or
-   cumulative budget. The "know before it's too late" promise.
-   > "Add budget-alert logic in lib/cost.ts that flags when a day's cost or the running total
-   > crosses a configurable threshold, and surface the flag on the engineer dashboard."
+Goal: the engineer sees how each project's money is going against its budget and its time, and
+approves what the technician submitted.
+
+Design: `docs/design/final-designs/engineer-dashboard/` — direction B ("Money vs time") for the
+dashboard, plus a project page with four tabs (Përmbledhje, Ditët, Ekipi, Materiale). Exploration
+and the options not picked: `docs/design/engineer-dashboard/`.
+
+The project page comes first: it holds the budget math and the approve/reject actions, and the
+dashboard then reuses both. This replaces the earlier plan of `feature/engineer-dashboard`,
+`feature/engineer-approve` and `feature/budget-alerts`, which predate the design.
+
+**Rules the screens use** (in `lib/cost.ts`, so every screen agrees):
+- *Budget spent* = approved + submitted days' totals ÷ the project's budget. *Time passed* =
+  days since the start date ÷ days from start to end date.
+- *When the money runs out* = the remaining budget ÷ the average daily cost of the last 30 days,
+  counted forward from today.
+- *Status label* — proposed, to confirm with Moisi: **Në rregull** if the money lasts until the end
+  date; **Kujdes** if it runs out before the end date; **Rrezik** if it runs out within the next
+  60 days.
+- *Missing day* = a past working day with no submitted log. Sunday is a rest day (*pushim*).
+- *Above average* = a day costing more than 1.3 × the month's average so far.
+
+6. **`feature/project-overview`** — the project page with its four tabs (only Përmbledhje filled
+   in), at `/projects/[id]`. Përmbledhje: about the project (type of work, what is being built,
+   client, floor area, building permit, who leads it), the next important dates, the work schedule
+   (phases on a timeline with a line for today), then the money — budget, spent, left, average per
+   day, spent vs time passed with when the money runs out, cost per day for the month, and where
+   the money goes (materials vs labor, the biggest items). The engineer can edit "about the
+   project". Adds to the database: the about fields on `Project`, a `ProjectPhase` table (name,
+   start, end) and a `ProjectDate` table (date, title, kind: inspection / deadline / other).
+   > "Read docs/design/final-designs/engineer-dashboard/ (README first) and the 'Rules the screens
+   > use' in Phase 2 of docs/BUILD-PLAN.md. Build the project page at (engineer)/projects/[id]
+   > with the tabs Përmbledhje, Ditët, Ekipi, Materiale — only Përmbledhje filled in for now.
+   > Match ProjectOverview.dc.html on desktop and ProjectOverviewPhone.dc.html on phone. Add to
+   > Prisma: workType, buildingUse, client, areaM2 and permitDate on Project, plus ProjectPhase
+   > (name, startDate, endDate) and ProjectDate (date, title, kind) tables, with a migration and
+   > seed data. Put the budget math (spent, time passed, when the money runs out, status label,
+   > average per day) in lib/cost.ts. Let the engineer edit the about-project fields through a
+   > server action. Only engineers on the project and the owner can open it. Build the UI with
+   > hardcoded data first, then wire it to the database."
+7. **`feature/project-days`** — the Ditët tab: the month as a calendar, each day coloured by status
+   (approved, waiting, rejected, missing, rest day, today in progress) with its total, flags for
+   days above average and for important dates. Clicking a day shows its lines; the engineer
+   approves it, or rejects it with a note. The technician sees the rejection and the note on
+   their screen, fixes the day and submits again. The tab shows how many days are waiting.
+   > "Read docs/design/final-designs/engineer-dashboard/. Build the Ditët tab on the project
+   > page to match ProjectDays.dc.html: a month calendar with each day's status and total, the
+   > 'above average' and important-date flags, month navigation, and a day panel with the
+   > materials and labor lines. Add approve and reject server actions on DailyLog (set status,
+   > stamp approvedAt, save the note in managerNotes; a note is required to reject). Only an
+   > engineer on the project or the owner can approve or reject. On the technician's screen, show
+   > a rejected day with the engineer's note and let them edit and submit it again. Show the
+   > number of waiting days as a badge on the tab. Make it work on phone too — there is no phone
+   > design, so flag what needs one."
+8. **`feature/engineer-dashboard`** — the Paneli at `/dashboard`: one card per project the engineer
+   is on (the owner sees all), each with the status label, budget spent next to time passed, when
+   the money runs out, and a one-line alert (days waiting, a missing log). Clicking a card opens the
+   project page. Below the cards, the chosen project's cost per day and where the money goes. On
+   the right, every day waiting for approval across projects, with approve / reject / view. On
+   phone, the cards with the waiting days as a bar at the bottom.
+   > "Read docs/design/final-designs/engineer-dashboard/. Build (engineer)/dashboard to match
+   > BWeb.dc.html on desktop and BPhone.dc.html on phone: a card per project the logged-in
+   > engineer is a member of (all projects for the owner) using the budget math already in
+   > lib/cost.ts, the cost-per-day chart and where-the-money-goes for the selected project, and
+   > the list of days waiting for approval across projects using the approve/reject actions from
+   > feature/project-days. Clicking a card opens /projects/[id]."
+9. **`feature/project-team`** — the Ekipi tab: the project's people (the team list and invite
+   form that already exist, filtered to this project), what each is doing today, and on the right
+   the workers on site today, counted from today's technician log even before it's submitted, plus
+   a small chart of this week's headcount.
+   > "Read docs/design/final-designs/engineer-dashboard/. Build the Ekipi tab on the project page
+   > to match ProjectTeam.dc.html and ProjectTeamPhone.dc.html. Reuse the existing team screen and
+   > invite form from (engineer)/team, limited to this project. Add 'on site today': the worker
+   > count by labor role from today's DailyLog (draft included), and this week's daily headcount."
+10. **`feature/project-materials`** — the Materiale tab: the price list the technician picks from,
+   with how much of each was used this month and its cost, and the labor rates. The engineer edits
+   both lists. Flag materials bought above the list price — this only fires once the technician
+   can enter the price actually paid, which isn't possible yet.
+   > "Read docs/design/final-designs/engineer-dashboard/. Build the Materiale tab on the project
+   > page to match ProjectMaterials.dc.html: the project's Material list with unit, list price,
+   > quantity used and cost this month, and its LaborRole list with hourly rates and the overtime
+   > multiplier. Let the engineer add, edit and remove entries through server actions. Show the
+   > 'above the list price' flag when LogMaterial.unitCost is higher than the list price. Make it
+   > work on phone — there is no phone design, so flag what needs one."
+
 **→ Working pilot reached here.** Technician logs, engineer sees + approves + gets warned. Put it in front
 of the real technician for the 2-week "uses it daily without complaint" test.
  
