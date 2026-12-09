@@ -23,10 +23,47 @@ model Project {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  // "Rreth projektit" — edited by the engineer on the project page.
+  workType    String? // e.g. Ndërtim i ri, Rikonstruksion
+  buildingUse String? // e.g. Banim, Zyra
+  client      String?
+  areaM2      Decimal?  @db.Decimal(10, 2)
+  permitDate  DateTime? @db.Date
+
   dailyLogs  DailyLog[]
   materials  Material[]
   laborRoles LaborRole[]
   members    ProjectMember[]
+  phases     ProjectPhase[]
+  dates      ProjectDate[]
+}
+
+// A stage of the work schedule ("Grafiku i punimeve"), e.g. Themelet.
+model ProjectPhase {
+  id        String   @id @default(cuid())
+  projectId String
+  name      String
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+// An important date ("Datat në vijim"): an inspection, a deadline, anything else.
+model ProjectDate {
+  id        String   @id @default(cuid())
+  projectId String
+  date      DateTime @db.Date
+  title     String
+  kind      String   @default("other") // inspection, deadline, other
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
 }
 
 // One day's work on one project. Technician submits, engineer approves.

@@ -59,3 +59,23 @@ export function projectIdsOf(profile: {
 }): string[] {
   return profile.memberships.map((membership) => membership.projectId);
 }
+
+/**
+ * Who may open a project's page: the owner sees every project; an engineer,
+ * the projects they work on. Technicians never do.
+ */
+export function canOpenProject(
+  profile: { role: string; memberships: { projectId: string }[] },
+  projectId: string,
+): boolean {
+  if (profile.role === "owner") return true;
+  return profile.role === "engineer" && projectIdsOf(profile).includes(projectId);
+}
+
+/** The projects someone may open, as a Prisma `where` on Project. */
+export function openableProjects(profile: {
+  role: string;
+  memberships: { projectId: string }[];
+}) {
+  return profile.role === "owner" ? {} : { id: { in: projectIdsOf(profile) } };
+}

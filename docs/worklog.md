@@ -329,3 +329,51 @@ active.
 - Login links still go through Supabase's Magic link template; only invites are ours.
 - Emails from a personal Gmail can land in spam — a sender on the firm's own domain before the
   real team starts.
+
+---
+
+## 2026-12-09 — The project page, Përmbledhje tab (`feature/project-overview`)
+
+**Goal:** the first Phase 2 screen — the engineer opens a project and sees how its money is going
+against its budget and its time. This page holds the budget math the dashboard (branch 8) will
+reuse. First session after a three-month pause: the Supabase project had been paused for
+inactivity and was restored; a real invite was then tested end to end and works.
+
+**What changed:**
+- Database (`20261209120000_project_overview`, additive only): "about" fields on `Project`
+  (`workType`, `buildingUse`, `client`, `areaM2`, `permitDate`), and two tables — `ProjectPhase`
+  (the work schedule) and `ProjectDate` (inspections, deadlines). Row-level security on both, like
+  every other table.
+- `lib/cost.ts`: the Phase 2 rules — budget spent, time passed, the 30-day pace, when the money runs
+  out, the status label, "above average". `lib/dates.ts`: calendar days counted in Albania's time
+  zone and written the Albanian way.
+- `/projects/[id]`: header with status and the four tabs (only Përmbledhje works; the Ditët tab
+  already shows how many days wait for approval), about the project, upcoming dates, the schedule
+  with a line for today, the four money cards, budget vs time, cost per day this month, and where
+  the money goes. Phone and desktop follow their two designs.
+- The engineer can change "about the project" (`actions/project.ts`). Engineers open their own
+  projects; the owner opens every project, read-only.
+- `/dashboard` is now a plain list of projects linking to their pages, until branch 8 replaces it.
+- Numbers are written "26.040.000 L" everywhere. Node's Albanian format used a space
+  ("26 040 000"), so the technician's screen had spaces until now.
+- Seed: about fields, phases and dates for the pilot project (only where empty), and optional
+  made-up submitted days (`SEED_DEMO_DAYS=1`, logged by "Demo (seed)").
+
+**Choices to confirm:**
+- *Average per day* = total of submitted days ÷ how many there are; days nobody submitted don't
+  pull it down.
+- *When the money runs out* counts forward in working days (Sundays skipped). With the design's
+  example numbers that gives 3 Feb 2027 instead of the mock-up's ~11 Jan, which counted every day.
+- *Status label*, still Moisi's call: Në rregull if the money lasts until the end date, Kujdes if
+  not, Rrezik if it runs out within 60 days. With no submitted days yet, it shows Në rregull.
+- The "Ndrysho" form opens inside the card (there's no design for it). Phases and dates can only
+  be added through the seed for now.
+
+**How it went:**
+- Claude Code's sandbox can't reach the database, so the migration SQL was generated offline with
+  `prisma migrate diff`, and the screen was checked by rendering it with the design's numbers on a
+  throwaway page (desktop, phone, a full month) — not yet against the real database.
+- A date formatted in the browser came out in English in headless Chrome: browsers differ in their
+  Albanian support, so every date is now formatted on the server.
+- Verified: lint, build, the rules against the design's numbers. **Not yet verified:** the page on
+  real data — needs `npx prisma migrate deploy` and the seed first.
