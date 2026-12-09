@@ -4,20 +4,13 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { laborLineCost, materialLineCost } from "@/lib/cost";
 import { projectIdsOf, requireActionRole } from "@/lib/auth";
+import { dayKey, parseDay, todayInAlbania } from "@/lib/dates";
 
 // Server actions are reachable by a direct POST, not only through the screen,
 // so every one checks who is calling and what they're allowed to touch.
 
-/**
- * Today's date with the time stripped — DailyLog.logDate is a @db.Date and
- * there's one log per project per day (@@unique([projectId, logDate])).
- */
-function today(): Date {
-  const now = new Date();
-  return new Date(
-    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()),
-  );
-}
+/** A technician may change a day while it's a draft, or after it was sent back. */
+const EDITABLE = ["draft", "rejected"];
 
 /** The logged-in technician, who must work on this project. */
 async function technicianOn(projectId: string) {
@@ -29,20 +22,29 @@ async function technicianOn(projectId: string) {
 }
 
 /**
- * The day's log, created on first use. Every add-action funnels through here
- * so the technician never has to "start" a day explicitly.
+ * The log lines are added to. Today's is created on first use, so the
+ * technician never has to "start" a day. An earlier day (`logDate`,
+ * YYYY-MM-DD) only when the engineer sent it back — past days can't be
+ * started after the fact.
  */
-async function getOrCreateTodayLog(projectId: string, technicianName: string) {
-  const logDate = today();
+async function getOrCreateLog(projectId: string, technicianName: string, logDate?: string) {
+  const today = todayInAlbania();
+  const day = logDate ? parseDay(logDate) : today;
+  if (!day) throw new Error("Invalid date");
 
-  const log = await prisma.dailyLog.upsert({
-    where: { projectId_logDate: { projectId, logDate } },
-    update: {},
-    create: { projectId, logDate, technicianName },
-  });
+  const log =
+    dayKey(day) === dayKey(today)
+      ? await prisma.dailyLog.upsert({
+          where: { projectId_logDate: { projectId, logDate: day } },
+          update: {},
+          create: { projectId, logDate: day, technicianName },
+        })
+      : await prisma.dailyLog.findUnique({
+          where: { projectId_logDate: { projectId, logDate: day } },
+        });
 
-  if (log.status !== "draft") {
-    throw new Error("This day has already been submitted");
+  if (!log || !EDITABLE.includes(log.status) || (day < today && log.status !== "rejected")) {
+    throw new Error("This day can't be changed");
   }
   return log;
 }
@@ -53,7 +55,7 @@ async function editableLog(dailyLogId: string) {
     where: { id: dailyLogId },
   });
   await technicianOn(log.projectId);
-  if (log.status !== "draft") {
+  if (!EDITABLE.includes(log.status)) {
     throw new Error("This day has already been submitted");
   }
   return log;
@@ -80,6 +82,7 @@ export async function addMaterial(input: {
   projectId: string;
   materialId: string;
   quantity: number;
+  logDate?: string;
 }) {
   const profile = await technicianOn(input.projectId);
   if (!(input.quantity > 0)) throw new Error("Quantity must be positive");
@@ -90,7 +93,7 @@ export async function addMaterial(input: {
   if (material.projectId !== input.projectId) throw new Error("Unauthorized");
 
   const unitCost = Number(material.defaultCost);
-  const log = await getOrCreateTodayLog(input.projectId, profile.name);
+  const log = await getOrCreateLog(input.projectId, profile.name, input.logDate);
 
   await prisma.logMaterial.create({
     data: {
@@ -112,6 +115,7 @@ export async function addLabor(input: {
   laborRoleId: string;
   workerCount: number;
   hoursWorked: number;
+  logDate?: string;
 }) {
   const profile = await technicianOn(input.projectId);
   if (!(input.workerCount > 0) || !(input.hoursWorked > 0)) {
@@ -124,7 +128,7 @@ export async function addLabor(input: {
   if (role.projectId !== input.projectId) throw new Error("Unauthorized");
 
   const hourlyRate = Number(role.baseHourlyRate);
-  const log = await getOrCreateTodayLog(input.projectId, profile.name);
+  const log = await getOrCreateLog(input.projectId, profile.name, input.logDate);
 
   await prisma.logLabor.create({
     data: {
@@ -165,15 +169,19 @@ export async function removeLabor(id: string) {
   revalidatePath("/");
 }
 
-/** draft → submitted. The engineer sees it from here (Phase 2). */
+/**
+ * draft → submitted, or rejected → submitted again once fixed. The
+ * engineer's note stays, so they can see what they asked for.
+ */
 export async function submitDay(dailyLogId: string) {
   await requireActionRole(["technician"]);
-  await editableLog(dailyLogId);
+  const log = await editableLog(dailyLogId);
 
   await prisma.dailyLog.update({
     where: { id: dailyLogId },
-    data: { status: "submitted", submittedAt: new Date() },
+    data: { status: "submitted", submittedAt: new Date(), approvedAt: null },
   });
 
   revalidatePath("/");
+  revalidatePath(`/projects/${log.projectId}`, "layout");
 }

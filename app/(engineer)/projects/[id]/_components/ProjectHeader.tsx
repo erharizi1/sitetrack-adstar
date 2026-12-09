@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { BudgetStatus } from "@/lib/cost";
 import { formatLongDate } from "@/lib/dates";
 import { labels } from "@/lib/labels";
+import { ProjectTabs } from "./ProjectTabs";
 
 const STATUS_STYLE: Record<BudgetStatus, string> = {
   ok: "bg-good-soft text-good",
@@ -31,10 +32,11 @@ export function StatusChip({ status }: { status: BudgetStatus }) {
 }
 
 /**
- * Back to the dashboard, the project's name and status, and its four tabs.
- * Only Përmbledhje exists so far; the others arrive with their own branches.
+ * Back to the dashboard, the project's name and status, and its tabs —
+ * shared by every tab through the project's layout.
  */
 export function ProjectHeader({
+  id,
   name,
   location,
   startDate,
@@ -42,6 +44,7 @@ export function ProjectHeader({
   status,
   waiting,
 }: {
+  id: string;
   name: string;
   location: string;
   startDate: Date;
@@ -49,8 +52,6 @@ export function ProjectHeader({
   status: BudgetStatus;
   waiting: number;
 }) {
-  const tabs = labels.project.tabs;
-
   return (
     <div className="flex flex-col gap-2 border-b border-line bg-surface px-4 pt-3.5 sm:gap-2.5 sm:px-10 sm:pt-[18px]">
       <Link
@@ -79,33 +80,7 @@ export function ProjectHeader({
         </p>
       </div>
 
-      <nav className="flex gap-5 overflow-x-auto pt-1 sm:gap-7">
-        <span
-          aria-current="page"
-          className="border-b-2 border-accent pt-2.5 pb-[11px] text-sm font-semibold whitespace-nowrap text-accent sm:pb-3 sm:text-[14.5px]"
-        >
-          {tabs.overview}
-        </span>
-        {[
-          { label: tabs.days, badge: waiting },
-          { label: tabs.team, badge: 0 },
-          { label: tabs.materials, badge: 0 },
-        ].map((tab) => (
-          <span
-            key={tab.label}
-            aria-disabled
-            title={labels.project.soon}
-            className="flex cursor-default items-center gap-1.5 border-b-2 border-transparent pt-2.5 pb-[11px] text-sm font-semibold whitespace-nowrap text-ink-muted/70 sm:pb-3 sm:text-[14.5px]"
-          >
-            {tab.label}
-            {tab.badge > 0 && (
-              <span className="min-w-5 rounded-full bg-steel-soft px-1.5 text-center text-xs text-steel">
-                {tab.badge}
-              </span>
-            )}
-          </span>
-        ))}
-      </nav>
+      <ProjectTabs projectId={id} waiting={waiting} />
     </div>
   );
 }

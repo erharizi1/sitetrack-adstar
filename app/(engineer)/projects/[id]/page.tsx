@@ -4,14 +4,13 @@ import { formatLongDate, todayInAlbania } from "@/lib/dates";
 import { loadProjectOverview } from "@/lib/project-overview";
 import { AboutCard } from "./_components/AboutCard";
 import { BudgetAndTime, DailyCostChart, MoneyBreakdown, MoneyCards } from "./_components/Money";
-import { ProjectHeader } from "./_components/ProjectHeader";
 import { Schedule, UpcomingDates } from "./_components/Schedule";
 
 // Totals change whenever the technician submits a day — never serve a cached copy.
 export const dynamic = "force-dynamic";
 
 /**
- * A project's page, Përmbledhje tab —
+ * A project's page, Përmbledhje tab (the header and tabs come from layout.tsx) —
  * docs/design/final-designs/engineer-dashboard/ProjectOverview(.Phone).dc.html.
  * Engineers on the project and the owner may open it.
  */
@@ -29,15 +28,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <ProjectHeader
-        name={project.name}
-        location={project.location}
-        startDate={project.startDate}
-        endDate={project.endDate}
-        status={overview.status}
-        waiting={overview.waiting}
-      />
-
       <main className="flex flex-col gap-3 px-4 pt-4 pb-6 sm:gap-5 sm:px-10 sm:py-6">
         <div className="flex flex-col gap-3 sm:gap-5 lg:flex-row lg:items-stretch">
           <AboutCard

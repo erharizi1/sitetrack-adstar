@@ -86,3 +86,21 @@ export function formatMonthSpan(start: Date, end: Date): string {
   const from = formatMonthShort(start) + (startYear !== endYear ? ` ${startYear}` : "");
   return `${from} – ${formatMonthShort(end)} ${endYear}`;
 }
+
+const weekdayDate = new Intl.DateTimeFormat("sq-AL", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+const clock = new Intl.DateTimeFormat("sq-AL", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZone: "Europe/Tirane",
+});
+
+/** "e enjte, 10 shtator" */
+export const formatWeekdayDate = (day: Date) => weekdayDate.format(day);
+/** "18:42", in Albania's time — for moments (timestamps), not days. */
+export const formatTime = (moment: Date) => clock.format(moment);

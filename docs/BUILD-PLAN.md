@@ -215,6 +215,8 @@ dashboard then reuses both. This replaces the earlier plan of `feature/engineer-
    > a rejected day with the engineer's note and let them edit and submit it again. Show the
    > number of waiting days as a badge on the tab. Make it work on phone too — there is no phone
    > design, so flag what needs one."
+   **Built.** No database change. Phone layout made without a design — worth a design pass (see
+   the worklog, 2026-12-09).
 8. **`feature/engineer-dashboard`** — the Paneli at `/dashboard`: one card per project the engineer
    is on (the owner sees all), each with the status label, budget spent next to time passed, when
    the money runs out, and a one-line alert (days waiting, a missing log). Clicking a card opens the
