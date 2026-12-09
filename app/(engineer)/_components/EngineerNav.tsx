@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { labels } from "@/lib/labels";
 
+// A project's page belongs under Paneli — it opens from the dashboard.
 const LINKS = [
-  { href: "/dashboard", label: labels.engineer.navDashboard },
+  { href: "/dashboard", label: labels.engineer.navDashboard, also: "/projects/" },
   { href: "/team", label: labels.engineer.navTeam },
 ];
 
@@ -16,7 +17,8 @@ export function EngineerNav() {
   return (
     <nav className="flex gap-1">
       {LINKS.map((link) => {
-        const active = pathname === link.href;
+        const active =
+          pathname === link.href || (link.also !== undefined && pathname.startsWith(link.also));
         return (
           <Link
             key={link.href}

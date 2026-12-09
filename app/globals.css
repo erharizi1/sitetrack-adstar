@@ -16,6 +16,17 @@
   --color-steel-soft: #dbeafe;
   --color-good: #16a34a;
   --color-good-soft: #dcfce7;
+
+  /* Budget status and the engineer's charts
+     (docs/design/final-designs/engineer-dashboard/). */
+  --color-warn: #b45309;
+  --color-warn-soft: #fef3c7;
+  --color-warn-bar: #d97706;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-labor: #eb6834;
+  --color-accent-soft: #bfdbfe;
+  --color-time: #9ca3af;
 }
 
 body {

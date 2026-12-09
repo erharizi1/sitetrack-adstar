@@ -90,6 +90,11 @@ npm run dev                 # http://localhost:3000 (technician) and /dashboard 
 The shared Supabase database already has the tables. Only if you point at a fresh database, create
 them first with `npx prisma migrate deploy`.
 
+When a branch adds a migration (a new folder in `prisma/migrations/`), run
+`npx prisma migrate deploy` once before testing it. The live site uses this same database, so keep
+migrations additive (new tables, new optional columns) — then the live site keeps working while the
+branch is still being reviewed.
+
 > **Working with Claude Code:** its sandbox blocks database ports, so it can't run `db:seed` or
 > migrations itself — run those in your own terminal. The same goes for `npm run dev` if you want
 > the page to load real data.

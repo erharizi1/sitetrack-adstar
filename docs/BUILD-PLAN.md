@@ -197,6 +197,10 @@ dashboard then reuses both. This replaces the earlier plan of `feature/engineer-
    > average per day) in lib/cost.ts. Let the engineer edit the about-project fields through a
    > server action. Only engineers on the project and the owner can open it. Build the UI with
    > hardcoded data first, then wire it to the database."
+   **Built.** Choices made on the way (in `lib/cost.ts`; see the worklog, 2026-12-09): the
+   average is per *submitted* working day, and "when the money runs out" counts forward in working
+   days, skipping Sundays. Before testing: `npx prisma migrate deploy`, then `npm run db:seed`
+   (add `SEED_DEMO_DAYS=1` for made-up days so the money has something to show).
 7. **`feature/project-days`** — the Ditët tab: the month as a calendar, each day coloured by status
    (approved, waiting, rejected, missing, rest day, today in progress) with its total, flags for
    days above average and for important dates. Clicking a day shows its lines; the engineer
