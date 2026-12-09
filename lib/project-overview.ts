@@ -29,6 +29,46 @@ export type ProjectOverview = NonNullable<Awaited<ReturnType<typeof loadProjectO
 const TOP_ITEMS = 5;
 const UPCOMING_DATES = 3;
 
+/** The days that count as spent and what they say about the budget. */
+async function loadBudget(
+  project: { id: string; totalBudget: unknown; endDate: Date },
+  today: Date,
+) {
+  const logs = await prisma.dailyLog.findMany({
+    where: { projectId: project.id, status: { in: [...SPENT_STATUSES] } },
+    select: { logDate: true, totalCost: true },
+    orderBy: { logDate: "asc" },
+  });
+  const days: CountedDay[] = logs.map((log) => ({
+    date: log.logDate,
+    total: Number(log.totalCost),
+  }));
+  const budget = Number(project.totalBudget);
+  const spent = days.reduce((sum, day) => sum + day.total, 0);
+  const remaining = budget - spent;
+  const pace = dailyPace(days, today);
+  const runOut = runOutDate(remaining, pace, today);
+  const status: BudgetStatus = budgetStatus(runOut, project.endDate, today);
+  return { days, budget, spent, remaining, pace, runOut, status };
+}
+
+/** Days the technician submitted that wait for the engineer. */
+export function countWaiting(projectId: string) {
+  return prisma.dailyLog.count({ where: { projectId, status: "submitted" } });
+}
+
+/** What every tab's header shows: name, dates, status label, days waiting. */
+export async function loadProjectHeader(projectId: string, today: Date) {
+  const project = await prisma.project.findUnique({
+    where: { id: projectId },
+    select: { id: true, name: true, location: true, startDate: true, endDate: true, totalBudget: true },
+  });
+  if (!project) return null;
+  const [{ status }, waiting] = await Promise.all([loadBudget(project, today), countWaiting(projectId)]);
+  const { id, name, location, startDate, endDate } = project;
+  return { id, name, location, startDate, endDate, status, waiting };
+}
+
 export async function loadProjectOverview(projectId: string, today: Date) {
   const project = await prisma.project.findUnique({
     where: { id: projectId },
@@ -44,13 +84,8 @@ export async function loadProjectOverview(projectId: string, today: Date) {
   if (!project) return null;
 
   const counted = { projectId, status: { in: [...SPENT_STATUSES] } };
-  const [logs, waiting, materialItems, laborItems] = await Promise.all([
-    prisma.dailyLog.findMany({
-      where: counted,
-      select: { logDate: true, totalCost: true },
-      orderBy: { logDate: "asc" },
-    }),
-    prisma.dailyLog.count({ where: { projectId, status: "submitted" } }),
+  const [{ days, budget, spent, remaining, pace, runOut, status }, materialItems, laborItems] = await Promise.all([
+    loadBudget(project, today),
     prisma.logMaterial.groupBy({
       by: ["name"],
       where: { dailyLog: counted },
@@ -62,18 +97,6 @@ export async function loadProjectOverview(projectId: string, today: Date) {
       _sum: { totalCost: true },
     }),
   ]);
-
-  // ── Money ──
-  const days: CountedDay[] = logs.map((log) => ({
-    date: log.logDate,
-    total: Number(log.totalCost),
-  }));
-  const budget = Number(project.totalBudget);
-  const spent = days.reduce((sum, day) => sum + day.total, 0);
-  const remaining = budget - spent;
-  const pace = dailyPace(days, today);
-  const runOut = runOutDate(remaining, pace, today);
-  const status: BudgetStatus = budgetStatus(runOut, project.endDate, today);
 
   // ── This month, day by day ──
   const monthStart = startOfMonth(today);
@@ -161,7 +184,6 @@ export async function loadProjectOverview(projectId: string, today: Date) {
       permitDate: project.permitDate,
       leads: project.members.map((member) => member.profile.name),
     },
-    waiting,
     status,
     money: {
       budget,

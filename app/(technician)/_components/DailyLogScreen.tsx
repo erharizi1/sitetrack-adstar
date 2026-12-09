@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import {
   addLabor,
@@ -51,6 +52,10 @@ export function DailyLogScreen({
   projectId,
   projectName,
   dateLabel,
+  logDate,
+  isToday,
+  rejectionNote,
+  otherRejected,
   dailyLogId,
   status,
   materialPresets,
@@ -63,6 +68,13 @@ export function DailyLogScreen({
   projectId: string;
   projectName: string;
   dateLabel: string;
+  /** The day shown, YYYY-MM-DD — today, or a day sent back for fixing. */
+  logDate: string;
+  isToday: boolean;
+  /** The engineer's note when this day was rejected; null otherwise. */
+  rejectionNote: string | null;
+  /** Other rejected days waiting to be fixed. */
+  otherRejected: { key: string; label: string }[];
   dailyLogId: string | null;
   status: string;
   materialPresets: MaterialPreset[];
@@ -83,7 +95,8 @@ export function DailyLogScreen({
   const [workerCount, setWorkerCount] = useState(1);
   const [hoursWorked, setHoursWorked] = useState(8);
 
-  const submitted = status !== "draft";
+  // Locked once sent, until the engineer sends it back.
+  const submitted = status === "submitted" || status === "approved";
   const total = dayTotal(materialsTotal, laborTotal);
 
   const selectedMaterial = materialPresets.find((m) => m.id === materialId);
@@ -101,7 +114,7 @@ export function DailyLogScreen({
   function handleAddMaterial() {
     if (!materialId) return;
     startTransition(async () => {
-      await addMaterial({ projectId, materialId, quantity });
+      await addMaterial({ projectId, materialId, quantity, logDate });
       closeSheet();
     });
   }
@@ -109,7 +122,7 @@ export function DailyLogScreen({
   function handleAddLabor() {
     if (!laborRoleId) return;
     startTransition(async () => {
-      await addLabor({ projectId, laborRoleId, workerCount, hoursWorked });
+      await addLabor({ projectId, laborRoleId, workerCount, hoursWorked, logDate });
       closeSheet();
     });
   }
@@ -125,20 +138,49 @@ export function DailyLogScreen({
           <h1 className="text-base font-semibold">{projectName}</h1>
           <div className="flex items-center gap-2 text-[12.5px] text-ink-muted">
             <span>
-              {labels.technician.title} · {dateLabel}
+              {isToday ? labels.technician.title : labels.technician.pastTitle} · {dateLabel}
             </span>
-            {submitted && <LogStatusBadge status={status} />}
+            {status !== "draft" && <LogStatusBadge status={status} />}
           </div>
         </div>
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="min-h-11 px-1 text-[13px] font-semibold text-ink-muted"
-          >
-            {labels.common.logout}
-          </button>
-        </form>
+        <div className="flex items-center gap-1">
+          {!isToday && (
+            <Link href="/" className="flex min-h-11 items-center px-1 text-[13px] font-semibold text-steel">
+              ← {labels.technician.backToToday}
+            </Link>
+          )}
+          <form action={signOut}>
+            <button
+              type="submit"
+              className="min-h-11 px-1 text-[13px] font-semibold text-ink-muted"
+            >
+              {labels.common.logout}
+            </button>
+          </form>
+        </div>
       </header>
+
+      {(rejectionNote !== null || otherRejected.length > 0) && (
+        <div className="flex flex-col gap-2 px-5 pt-4">
+          {rejectionNote !== null && (
+            <div role="status" className="flex flex-col gap-1 rounded-xl bg-red-100 px-3.5 py-3 text-[13px]">
+              <span className="font-semibold text-red-700">{labels.technician.rejectedTitle}</span>
+              {rejectionNote && <span>“{rejectionNote}”</span>}
+              <span className="text-ink-muted">{labels.technician.rejectedHint}</span>
+            </div>
+          )}
+          {otherRejected.map((day) => (
+            <Link
+              key={day.key}
+              href={`/?day=${day.key}`}
+              className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-red-200 bg-surface px-3.5 py-2.5 text-[13px] font-medium text-red-700"
+            >
+              {labels.technician.rejectedDay(day.label)}
+              <span className="font-semibold">{labels.technician.openDay} →</span>
+            </Link>
+          ))}
+        </div>
+      )}
 
       <div className="px-5 pt-4">
         <div className="flex gap-1.5 rounded-xl border border-line bg-surface p-1">
@@ -253,7 +295,11 @@ export function DailyLogScreen({
               }
               className="min-h-[56px] rounded-xl bg-accent px-4 text-[15.5px] font-semibold text-accent-ink disabled:opacity-50"
             >
-              {pending ? labels.technician.submitting : labels.technician.submit}
+              {pending
+                ? labels.technician.submitting
+                : status === "rejected"
+                  ? labels.technician.resubmit
+                  : labels.technician.submit}
             </button>
             <p className="text-center text-xs text-ink-muted">
               {labels.technician.submitHint}

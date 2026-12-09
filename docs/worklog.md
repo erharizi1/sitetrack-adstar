@@ -377,3 +377,43 @@ inactivity and was restored; a real invite was then tested end to end and works.
   Albanian support, so every date is now formatted on the server.
 - Verified: lint, build, the rules against the design's numbers. **Not yet verified:** the page on
   real data — needs `npx prisma migrate deploy` and the seed first.
+
+---
+
+## 2026-12-09 — The Ditët tab: approve or reject a day (`feature/project-days`)
+
+**Goal:** close the loop the technician's screen started. The engineer sees the month day by day,
+opens a submitted day, and approves it or sends it back with a note; the technician fixes it and
+sends it again. Approved and submitted days are what the budget counts.
+
+**What changed:**
+- The project's header and tabs moved into a layout shared by every tab, and the tabs are real
+  links now (Ekipi and Materiale still greyed out). The Ditët badge counts days waiting.
+- `/projects/[id]/days`: the month as a calendar (Monday to Sunday) — approved, waiting, rejected,
+  missing, rest day, today in progress, important dates, and a mark on days above the month's
+  average. `?month=` moves between months (from the project's start to its end), `?day=` opens a
+  day. With nothing selected, the oldest waiting day of the month opens; when a month has none,
+  a link points at the oldest waiting day anywhere.
+- The day panel: who sent it and when, materials and labor lines, the day's total, and for a
+  waiting day a note with **Refuzo** / **Mirato ditën** (`actions/review.ts`). Rejecting needs a
+  note. Engineers on the project and the owner can decide. Both actions only act on a day still
+  waiting, so two people clicking at once can't both decide.
+- The technician: rejected days show as red notices on their screen; each opens that day
+  (`/?day=…`) with the engineer's note, editable again, with **Dërgo sërish**. Only a rejected day
+  can be opened besides today. Sending again keeps the note so the engineer sees what they asked.
+- The technician's "today" now uses Albania's date, like the engineer's pages — before, between
+  midnight and 1:00 (2:00 in summer) the server still counted it as yesterday.
+
+**Needs a design pass:**
+- Phone: no design. The calendar keeps only the day number and its mark (no totals), and the day
+  panel sits below the calendar; tapping a day jumps down to it.
+- A past day the technician filled but never sent shows as "mungon"; opened, it says it wasn't
+  sent and has no buttons. Nobody can approve a day that was never submitted.
+
+**How it went:**
+- No migration — everything uses fields that already existed (`status`, `managerNotes`,
+  `approvedAt`).
+- Checked by rendering the calendar, the panel and the technician's rejected-day screen with the
+  design's September numbers on a throwaway page (desktop and phone). That caught "sot · në
+  plotësim" spilling out of its cell and the rejected day still titled "Ditari i sotëm".
+- Verified: lint, build. **Not yet verified:** approve and reject on real data.
