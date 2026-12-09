@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    :root {
+      --bg: #F1F4F8; --surface: #FFFFFF; --ink: #1F2937; --ink-muted: #6B7280;
+      --line: #E5E7EB; --accent: #2563EB; --accent-ink: #FFFFFF;
+      --steel: #1D4ED8; --steel-soft: #DBEAFE; --good: #16A34A; --good-soft: #DCFCE7;
+      --warn: #B45309; --warn-soft: #FEF3C7; --danger: #B91C1C; --danger-soft: #FEE2E2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--steel); text-decoration: none; } a:hover { color: var(--accent); }
+  </style>
+</helmet>
+
+<div style="width:1440px; height:900px; background:var(--bg); display:flex; flex-direction:column;">
+
+  <div style="height:64px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 40px; background:var(--surface); border-bottom:1px solid var(--line);">
+    <div style="display:flex; align-items:center; gap:28px;">
+      <div style="display:flex; align-items:center; gap:9px;">
+        <div style="width:32px; height:32px; border-radius:10px; background:var(--accent); display:flex; align-items:center; justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <div style="font-size:15px; font-weight:700;">SiteTrack</div>
+      </div>
+      <div style="display:flex; gap:4px;">
+        <div style="padding:8px 12px; border-radius:8px; font-size:14px; font-weight:600; background:var(--steel-soft); color:var(--steel);">Paneli</div>
+        <div style="padding:8px 12px; border-radius:8px; font-size:14px; color:var(--ink-muted);">Ekipi</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="display:flex; flex-direction:column; align-items:flex-end;">
+        <div style="font-size:13.5px; font-weight:600;">Elira Musaraj</div>
+        <div style="font-size:12px; color:var(--ink-muted);">Inxhiniere</div>
+      </div>
+      <div style="width:36px; height:36px; border-radius:99px; background:var(--accent); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600;">EM</div>
+      <div style="padding:0 8px; font-size:14px; font-weight:600; color:var(--ink-muted);">Dil</div>
+    </div>
+  </div>
+
+  <div style="flex-shrink:0; display:flex; flex-direction:column; gap:10px; padding:18px 40px 0; background:var(--surface); border-bottom:1px solid var(--line);">
+    <div style="display:flex; align-items:center; gap:4px; font-size:13.5px; font-weight:600; color:var(--steel);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Paneli</div>
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="font-size:24px; font-weight:700; letter-spacing:-0.01em;">Kompleksi Astir</div>
+        <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:99px; background:var(--warn-soft); color:var(--warn); font-size:12.5px; font-weight:600;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Kujdes</span>
+      </div>
+      <div style="font-size:14px; color:var(--ink-muted);">Tiranë, Astir · 12 shkurt 2026 – 30 qershor 2027</div>
+    </div>
+    <div style="display:flex; gap:28px; padding-top:4px;">
+      <div style="display:flex; align-items:center; gap:7px; padding:10px 0 12px; border-bottom:2px solid transparent; font-size:14.5px; font-weight:600; color:var(--ink-muted);">Përmbledhje</div>
+      <div style="display:flex; align-items:center; gap:7px; padding:10px 0 12px; border-bottom:2px solid transparent; font-size:14.5px; font-weight:600; color:var(--ink-muted);">Ditët <span style="min-width:20px; padding:1px 6px; border-radius:99px; background:var(--steel-soft); color:var(--steel); font-size:12px; text-align:center;">2</span></div>
+      <div style="display:flex; align-items:center; gap:7px; padding:10px 0 12px; border-bottom:2px solid var(--accent); font-size:14.5px; font-weight:600; color:var(--accent);">Ekipi</div>
+      <div style="display:flex; align-items:center; gap:7px; padding:10px 0 12px; border-bottom:2px solid transparent; font-size:14.5px; font-weight:600; color:var(--ink-muted);">Materiale</div>
+    </div>
+  </div>
+
+  <div style="flex:1; display:flex; gap:20px; align-items:flex-start; padding:24px 40px;">
+
+    <div style="flex:1; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden;">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--line);">
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div style="font-size:16px; font-weight:700;">Njerëzit në projekt</div>
+          <div style="font-size:13px; color:var(--ink-muted);">Ata që hyjnë në SiteTrack</div>
+        </div>
+        <button style="min-height:44px; display:flex; align-items:center; gap:8px; padding:0 16px; border:none; border-radius:12px; background:var(--accent); color:var(--accent-ink); font-size:14.5px; font-weight:600;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+          <span>Shto teknik</span>
+        </button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:1px solid var(--line); font-size:12px; font-weight:600; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.03em;">
+        <div style="width:240px;">Emri</div>
+        <div style="width:150px;">Roli</div>
+        <div style="flex:1;">Sot</div>
+        <div style="width:120px;">Statusi</div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); font-size:14px;">
+        <div style="width:240px; display:flex; align-items:center; gap:10px;">
+          <div style="width:34px; height:34px; flex-shrink:0; border-radius:99px; background:var(--accent); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600;">EM</div>
+          <span style="font-weight:600;">Elira Musaraj</span>
+        </div>
+        <div style="width:150px; display:flex; flex-direction:column; gap:1px;"><span>Inxhiniere</span><span style="font-size:12.5px; color:var(--ink-muted);">përgjegjëse</span></div>
+        <div style="flex:1; color:var(--ink-muted);">—</div>
+        <div style="width:120px;"><span style="padding:4px 10px; border-radius:99px; background:var(--good-soft); color:var(--good); font-size:12.5px; font-weight:600;">Aktiv</span></div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); font-size:14px;">
+        <div style="width:240px; display:flex; align-items:center; gap:10px;">
+          <div style="width:34px; height:34px; flex-shrink:0; border-radius:99px; background:var(--steel-soft); color:var(--steel); display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600;">AK</div>
+          <span style="font-weight:600;">Agron Krasniqi</span>
+        </div>
+        <div style="width:150px;">Teknik</div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:2px;">
+          <span style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Po plotëson ditarin · 4 rreshta</span>
+          <span style="font-size:12.5px; color:var(--ink-muted);">8 ditarë këtë muaj · i fundit 10 shtator</span>
+        </div>
+        <div style="width:120px;"><span style="padding:4px 10px; border-radius:99px; background:var(--good-soft); color:var(--good); font-size:12.5px; font-weight:600;">Aktiv</span></div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:16px; padding:14px 20px; font-size:14px;">
+        <div style="width:240px; display:flex; align-items:center; gap:10px;">
+          <div style="width:34px; height:34px; flex-shrink:0; border-radius:99px; background:var(--line); color:var(--ink-muted); display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600;">BH</div>
+          <span style="font-weight:600;">Besa Hoxha</span>
+        </div>
+        <div style="width:150px;">Teknike</div>
+        <div style="flex:1; font-size:13px; color:var(--ink-muted);">U ftua 2 orë më parë</div>
+        <div style="width:120px;"><span style="padding:4px 10px; border-radius:99px; background:var(--warn-soft); color:var(--warn); font-size:12.5px; font-weight:600;">Në pritje</span></div>
+      </div>
+    </div>
+
+    <div style="width:420px; flex-shrink:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 22px; display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div style="font-size:16px; font-weight:700;">Në kantier sot</div>
+        <div style="font-size:13px; color:var(--ink-muted);">Nga ditari i sotëm i Agronit · ende pa u dërguar</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:8px;">
+        <span style="font-size:40px; font-weight:700; letter-spacing:-0.02em;">12</span>
+        <span style="font-size:15px; color:var(--ink-muted);">punëtorë</span>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:13.5px;"><span style="font-weight:600;">Punëtor i thjeshtë</span><span>6</span></div>
+          <div style="height:8px; display:flex;"><div style="width:100%; background:#EB6834; border-radius:0 4px 4px 0;"></div></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:13.5px;"><span style="font-weight:600;">Murator</span><span>4</span></div>
+          <div style="height:8px; display:flex;"><div style="width:67%; background:#EB6834; border-radius:0 4px 4px 0;"></div></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:13.5px;"><span style="font-weight:600;">Hekurkthyes</span><span>2</span></div>
+          <div style="height:8px; display:flex;"><div style="width:33%; background:#EB6834; border-radius:0 4px 4px 0;"></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; padding-top:14px; border-top:1px solid var(--line);">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <div style="font-size:12px; font-weight:600; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.03em;">Këtë javë</div>
+          <div style="font-size:12.5px; color:var(--ink-muted);">mesatarisht 12 në ditë</div>
+        </div>
+        <div style="display:flex; align-items:flex-end; height:92px; border-bottom:1px solid #D1D5DB;">
+          <div style="flex:1; display:flex; justify-content:center;"><div style="width:24px; height:62px; background:#EB6834; border-radius:4px 4px 0 0;"></div></div>
+          <div style="flex:1; display:flex; justify-content:center;"><div style="width:24px; height:79px; background:#EB6834; border-radius:4px 4px 0 0;"></div></div>
+          <div style="flex:1; display:flex; justify-content:center;"><div style="width:24px; height:62px; background:#EB6834; border-radius:4px 4px 0 0;"></div></div>
+          <div style="flex:1; display:flex; justify-content:center;"><div style="width:24px; height:68px; background:#EB6834; border-radius:4px 4px 0 0;"></div></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;"><div style="font-size:12px; font-weight:600;">12</div><div style="width:24px; height:68px; background:#EB6834; border-radius:4px 4px 0 0; opacity:0.55;"></div></div>
+          <div style="flex:1;"></div>
+        </div>
+        <div style="display:flex; font-size:11.5px; color:var(--ink-muted);">
+          <div style="flex:1; text-align:center;">Hën</div><div style="flex:1; text-align:center;">Mar</div><div style="flex:1; text-align:center;">Mër</div><div style="flex:1; text-align:center;">Enj</div><div style="flex:1; text-align:center; font-weight:600; color:var(--ink);">Sot</div><div style="flex:1; text-align:center;">Sht</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

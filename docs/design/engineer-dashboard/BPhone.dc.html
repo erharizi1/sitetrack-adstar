@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    :root {
+      --bg: #F1F4F8; --surface: #FFFFFF; --ink: #1F2937; --ink-muted: #6B7280;
+      --line: #E5E7EB; --accent: #2563EB; --accent-ink: #FFFFFF;
+      --steel: #1D4ED8; --steel-soft: #DBEAFE; --good: #16A34A; --good-soft: #DCFCE7;
+      --warn: #B45309; --warn-soft: #FEF3C7; --danger: #B91C1C; --danger-soft: #FEE2E2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--steel); text-decoration: none; } a:hover { color: var(--accent); }
+  </style>
+</helmet>
+
+<div style="width:390px; height:980px; background:var(--bg); position:relative; display:flex; flex-direction:column;">
+
+  <div style="height:64px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 20px; background:var(--surface); border-bottom:1px solid var(--line);">
+    <div style="display:flex; align-items:center; gap:14px;">
+      <div style="width:32px; height:32px; border-radius:10px; background:var(--accent); display:flex; align-items:center; justify-content:center;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      </div>
+      <div style="display:flex; gap:4px;">
+        <div style="padding:8px 12px; border-radius:8px; font-size:14px; font-weight:600; background:var(--steel-soft); color:var(--steel);">Paneli</div>
+        <div style="padding:8px 12px; border-radius:8px; font-size:14px; color:var(--ink-muted);">Ekipi</div>
+      </div>
+    </div>
+    <div style="width:36px; height:36px; border-radius:99px; background:var(--accent); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600;">EM</div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:12px; padding:20px 16px 110px;">
+
+    <div style="display:flex; flex-direction:column; gap:2px; padding-bottom:4px;">
+      <div style="font-size:20px; font-weight:700;">Paneli</div>
+      <div style="font-size:13px; color:var(--ink-muted);">3 projekte · e premte, 11 shtator</div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div style="font-size:15px; font-weight:600;">Kompleksi Astir</div>
+          <div style="font-size:12.5px; color:var(--ink-muted);">26.040.000 L nga 48.000.000 L</div>
+        </div>
+        <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:99px; background:var(--warn-soft); color:var(--warn); font-size:12px; font-weight:600; white-space:nowrap;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Kujdes</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--ink-muted);">Buxheti i shpenzuar</span><span style="font-weight:700;">54%</span></div>
+          <div style="height:8px; background:#FEF3C7; border-radius:99px;"><div style="width:54%; height:100%; background:#D97706; border-radius:99px;"></div></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--ink-muted);">Koha e kaluar</span><span style="font-weight:700;">42%</span></div>
+          <div style="height:8px; background:var(--line); border-radius:99px;"><div style="width:42%; height:100%; background:#9CA3AF; border-radius:99px;"></div></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; padding:9px 11px; border-radius:10px; background:var(--bg); font-size:12.5px; line-height:1.45;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Buxheti mbaron rreth <strong>11 janar 2027</strong> — 5 muaj para afatit.</span>
+      </div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div style="font-size:15px; font-weight:600;">Rezidenca Liqeni</div>
+          <div style="font-size:12.5px; color:var(--ink-muted);">3.330.000 L nga 18.500.000 L</div>
+        </div>
+        <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:99px; background:var(--good-soft); color:var(--good); font-size:12px; font-weight:600; white-space:nowrap;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Në rregull</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--ink-muted);">Buxheti i shpenzuar</span><span style="font-weight:700;">18%</span></div>
+          <div style="height:8px; background:var(--steel-soft); border-radius:99px;"><div style="width:18%; height:100%; background:var(--accent); border-radius:99px;"></div></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--ink-muted);">Koha e kaluar</span><span style="font-weight:700;">21%</span></div>
+          <div style="height:8px; background:var(--line); border-radius:99px;"><div style="width:21%; height:100%; background:#9CA3AF; border-radius:99px;"></div></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; padding:9px 11px; border-radius:10px; background:var(--bg); font-size:12.5px; line-height:1.45;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Buxheti mjafton deri në afat.</span>
+      </div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div style="font-size:15px; font-weight:600;">Vila Golem</div>
+          <div style="font-size:12.5px; color:var(--ink-muted);">6.900.000 L nga 9.200.000 L</div>
+        </div>
+        <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:99px; background:var(--danger-soft); color:var(--danger); font-size:12px; font-weight:600; white-space:nowrap;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Rrezik</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--ink-muted);">Buxheti i shpenzuar</span><span style="font-weight:700;">75%</span></div>
+          <div style="height:8px; background:#FEE2E2; border-radius:99px;"><div style="width:75%; height:100%; background:#DC2626; border-radius:99px;"></div></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--ink-muted);">Koha e kaluar</span><span style="font-weight:700;">58%</span></div>
+          <div style="height:8px; background:var(--line); border-radius:99px;"><div style="width:58%; height:100%; background:#9CA3AF; border-radius:99px;"></div></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; padding:9px 11px; border-radius:10px; background:var(--bg); font-size:12.5px; line-height:1.45;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Buxheti mbaron rreth <strong>20 tetor 2026</strong> — 2 muaj para afatit.</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute; left:12px; right:12px; bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 12px 12px 16px; border-radius:14px; background:var(--ink); color:#FFFFFF; box-shadow:0 8px 24px rgba(31,41,55,0.25);">
+    <div style="display:flex; flex-direction:column; gap:2px;">
+      <div style="font-size:14.5px; font-weight:600;">3 ditë presin miratim</div>
+      <div style="font-size:12.5px; color:#D1D5DB;">Kompleksi Astir 2 · Vila Golem 1</div>
+    </div>
+    <button style="min-height:44px; padding:0 18px; border:none; border-radius:12px; background:var(--accent); color:var(--accent-ink); font-size:14.5px; font-weight:600;">Shqyrto</button>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "pages": [
+    { "id": "page-1", "name": "Dashboard — 3 directions" },
+    { "id": "page-2", "name": "Project page" }
+  ],
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1440, "h": 900, "title": "A · Attention first — web", "page": "page-1" },
+    { "file": "APhone.dc.html", "x": 1520, "y": 0, "w": 390, "h": 1060, "title": "A · Attention first — phone", "page": "page-1" },
+
+    { "file": "BWeb.dc.html", "x": 0, "y": 1220, "w": 1440, "h": 900, "title": "B · Money vs time — web", "page": "page-1" },
+    { "file": "BPhone.dc.html", "x": 1520, "y": 1220, "w": 390, "h": 980, "title": "B · Money vs time — phone", "page": "page-1" },
+
+    { "file": "CWeb.dc.html", "x": 0, "y": 2360, "w": 1440, "h": 900, "title": "C · Calendar — web", "page": "page-1" },
+    { "file": "CPhone.dc.html", "x": 1520, "y": 2360, "w": 390, "h": 844, "title": "C · Calendar — phone", "page": "page-1" },
+
+    { "file": "ProjectOverview.dc.html", "x": 0, "y": 0, "w": 1440, "h": 1240, "title": "Project · Përmbledhje (overview) — web", "page": "page-2" },
+    { "file": "ProjectOverviewPhone.dc.html", "x": 1520, "y": 0, "w": 390, "h": 1340, "title": "Project · Përmbledhje — phone", "page": "page-2" },
+    { "file": "ProjectDays.dc.html", "x": 0, "y": 1480, "w": 1440, "h": 900, "title": "Project · Ditët (days) — web", "page": "page-2" },
+    { "file": "ProjectTeam.dc.html", "x": 0, "y": 2560, "w": 1440, "h": 900, "title": "Project · Ekipi (people) — web", "page": "page-2" },
+    { "file": "ProjectTeamPhone.dc.html", "x": 1520, "y": 2560, "w": 390, "h": 844, "title": "Project · Ekipi — phone", "page": "page-2" },
+    { "file": "ProjectMaterials.dc.html", "x": 0, "y": 3640, "w": 1440, "h": 900, "title": "Project · Materiale (materials) — web", "page": "page-2" }
+  ],
+  "annotations": [
+    { "id": "intro", "x": 0, "y": -230, "w": 620, "page": "page-1", "text": "Engineer dashboard — three directions to react to, each on web and phone.\nAll data is made up: 3 projects (Kompleksi Astir, Rezidenca Liqeni, Vila Golem).\nPick one, or mix parts — e.g. A's list on top of C's calendar." },
+    { "id": "note-a", "x": 1990, "y": 0, "w": 320, "page": "page-1", "text": "A · Attention first\nOpens on a to-do list across all projects: days to approve, missing days, unusual costs, prices above the list. Projects sit on the side, one bar each — the black line on the bar marks how much time has passed.\n\nGood when approving and chasing problems is the daily job.\nTrade-off: the money picture is small and secondary." },
+    { "id": "note-b", "x": 1990, "y": 1220, "w": 320, "page": "page-1", "text": "B · Money vs time\nOne card per project: budget spent next to time passed, plus when the money runs out at the current pace. Below: the chosen project's cost per day and where the money goes. Approvals on the right (on phone: a bar at the bottom).\n\nGood for spotting budget trouble early.\nTrade-off: more numbers to read; approving is secondary." },
+    { "id": "note-c", "x": 1990, "y": 2360, "w": 320, "page": "page-1", "text": "C · Calendar\nThe month as squares, each day coloured and marked by its status: approved, waiting, rejected, missing. Tap a day to see its lines and approve, or reject with a note for the technician.\n\nGood for seeing gaps and keeping up day by day.\nTrade-off: one project at a time; money is a one-line summary." },
+    { "id": "intro-project", "x": 0, "y": -230, "w": 620, "page": "page-2", "text": "Project page — what opens when you click a project card on the dashboard (direction B).\nFour tabs: Përmbledhje (the project and its money), Ditët (check and approve each day), Ekipi (people), Materiale (price list and what's used).\nSame made-up data: Kompleksi Astir." },
+    { "id": "note-about", "x": 1990, "y": 0, "w": 320, "page": "page-2", "text": "New at the top of Përmbledhje:\n• Rreth projektit — what kind of work (e.g. new build, restoration), what is being built, the key facts.\n• Datat në vijim — the next important dates.\n• Grafiku i punimeve — the official phases with their dates, and a line for today.\nThe money follows below." },
+    { "id": "note-days", "x": 1520, "y": 1480, "w": 320, "page": "page-2", "text": "Ditët is direction C's calendar, moved inside the project: click a day, check its lines, approve — or reject with a note that goes back to the technician.\nImportant dates (inspections, deadlines) show as flags on their day." },
+    { "id": "note-team", "x": 1990, "y": 2560, "w": 320, "page": "page-2", "text": "Two kinds of \"who is working\":\n• people with a SiteTrack account (left)\n• workers on site today, counted from the technician's log (right)." },
+    { "id": "note-materials", "x": 1520, "y": 3640, "w": 320, "page": "page-2", "text": "The price list the technician picks from — the engineer keeps it up to date here. The flag shows where the technician paid more than the list." }
+  ],
+  "launch": { "view": "canvas", "page": "page-2" }
+}
